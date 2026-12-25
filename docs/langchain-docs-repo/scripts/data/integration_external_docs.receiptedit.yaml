@@ -1,0 +1,5 @@
+# Row the listing automation adds under python: > tools: in
+# scripts/data/integration_external_docs.yaml (for reference only; do not PR it by hand).
+- name: ReceiptEditToolkit
+  pypi: langchain-receiptedit
+  docs_url: https://receiptedit.com/developers

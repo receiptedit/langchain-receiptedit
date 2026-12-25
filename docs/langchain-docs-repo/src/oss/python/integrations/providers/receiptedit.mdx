@@ -1,0 +1,72 @@
+---
+title: "ReceiptEdit integrations"
+description: "Integrate with ReceiptEdit using LangChain Python."
+---
+
+[ReceiptEdit](https://receiptedit.com/receipt-maker) is a free receipt maker and invoice generator. Its public API makes receipts, invoices, quotes and other business documents as PDF or PNG files, and returns US sales tax rates by ZIP code and VAT or GST rates by country.
+
+The `langchain-receiptedit` package exposes these as LangChain tools.
+
+## Installation and setup
+
+Install the ReceiptEdit integration package for LangChain Python:
+
+<CodeGroup>
+```bash pip
+pip install langchain-receiptedit
+```
+
+```bash uv
+uv add langchain-receiptedit
+```
+</CodeGroup>
+
+The sales tax and VAT tools need no key. To make receipts and invoices, [get a free ReceiptEdit API key](https://receiptedit.com/account/developer) and set it as an environment variable named `RECEIPTEDIT_API_KEY`:
+
+```bash
+export RECEIPTEDIT_API_KEY="your-api-key"
+```
+
+## Tools
+
+### ReceiptEditToolkit
+
+All four ReceiptEdit tools with one set of settings.
+
+See a [usage example](/oss/integrations/tools/receiptedit).
+
+```python
+from langchain_receiptedit import ReceiptEditToolkit
+```
+
+### ReceiptEditCreateReceiptTool
+
+Makes a receipt and returns a download link that works for 24 hours.
+
+```python
+from langchain_receiptedit import ReceiptEditCreateReceiptTool
+```
+
+### ReceiptEditCreateInvoiceTool
+
+Makes an invoice, quote, estimate, proforma invoice, credit note, purchase order or packing slip and returns a 24 hour download link.
+
+```python
+from langchain_receiptedit import ReceiptEditCreateInvoiceTool
+```
+
+### ReceiptEditSalesTaxTool
+
+US sales tax rate by ZIP code or state. No key needed.
+
+```python
+from langchain_receiptedit import ReceiptEditSalesTaxTool
+```
+
+### ReceiptEditVATRateTool
+
+VAT, GST and sales tax rates by country and region. No key needed.
+
+```python
+from langchain_receiptedit import ReceiptEditVATRateTool
+```
